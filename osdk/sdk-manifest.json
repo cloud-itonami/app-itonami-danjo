@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-danjo-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiDanjo",
+  "ontologySha256": "3be7a1647722ac37ad65e5dad93432005fe4817d70367e53928e194ccef109d5",
+  "ontologyMetadataSha256": "c1246dcdbdb8d5a79ab9b138917c4d69a67dd73c66999c6d659a0e9227e3c195",
+  "sdkTreeSha256": "67f82959972acc16abc487009edf34059bb36e1cb5d13941bb86cc9a3863b56c",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "69db22e2aaf8e1615d72ec9fab65ae117c2e6dc7ed685fd15c0c118688fc8bfb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0c8f71d45d8db0abecb7fbc538b18eb6bea4a238b46b8369e540b75eb70f07c5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5a319ad6ddc7d9ff0a1ba8c110f623195e3f91390aaae22cdd3d4bd7eec01320"
+    },
+    {
+      "path": "sdk/ontology/actions/emitDiscrepancyObservation.ts",
+      "sha256": "8b9f6f5392716f12fed5dd9abc0bbda553c5c4c1a9f3f4827afd08849916b777"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestCorpusRecord.ts",
+      "sha256": "62c5233c80fb2212a88cbaf9f0d8768684ac9da13ca4e02314f68e779192f803"
+    },
+    {
+      "path": "sdk/ontology/actions/ratifyObservation.ts",
+      "sha256": "f912f4582721fc246b136d79d67e997188471bd370b48da8430e5104a08a6a4b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerActorProfile.ts",
+      "sha256": "9c86889a8708282d3997b27a63243276109b25a6d7cf92d52aa83468e0c588e1"
+    },
+    {
+      "path": "sdk/ontology/actions/runMeshBeat.ts",
+      "sha256": "85819a4aa3f2d6ba416605bdf8630058d45b1c0b46983bf682abf7cfdc4a3291"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3a007cc49607563bae2247e5a86b289a689241c44105ab487e8c9fa2c678d90c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "805bde182ae8c33efde099d7c081b784e835a5cd117da2d5bf9048ded1599f5f"
+    },
+    {
+      "path": "sdk/ontology/objects/DiscrepancyObservation.ts",
+      "sha256": "60690dd9b7ab6ea5202af206f5f4b41575314ec1bf86d97722775ddfdb08c762"
+    },
+    {
+      "path": "sdk/ontology/objects/GovActorProfile.ts",
+      "sha256": "b33b1507098ecf183f9b2516b8d3263cc74ea9268711235f3ef17c61774102e7"
+    },
+    {
+      "path": "sdk/ontology/objects/GovCorpusRecord.ts",
+      "sha256": "00f479526cc1b6c920410fa19a7cfa702e12f3bf8439cb680741b31f5aae1635"
+    },
+    {
+      "path": "sdk/ontology/objects/MeshBeatRun.ts",
+      "sha256": "120c7315bebc6e5ccf55425e98110f5aa7db152653ffbeb939c9f055bb3ce467"
+    },
+    {
+      "path": "sdk/ontology/objects/RevenueLedgerEntry.ts",
+      "sha256": "e9961a46961812905d16c4f77902677f15c91b37a046efeb5698a9fd269892d3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-danjo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.danjooversight.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-danjo")
+  (:iri-base "https://itonami.cloud/ns/danjo-oversight#")
+
+  (class :danjo-oversight/GovCorpusRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:danjo-oversight/DomainGovernedArtifact])
+    (:primary-key :danjo-oversight/entityId)
+    (:required [:danjo-oversight/entityId :danjo-oversight/sourceUri :danjo-oversight/corpusCategory :danjo-oversight/ingestTimestamp :danjo-oversight/isVerified])
+    (:invariant "A GovCorpusRecord must have a valid sourceUri matching an IPFS-pinned CID before ingestTimestamp is set.")
+    (:meaning "Guards the ingestion of open-government corpus records ensuring IPFS pin validity before EAVT storage."))
+
+  (class :danjo-oversight/DiscrepancyObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:danjo-oversight/DomainGovernedArtifact])
+    (:primary-key :danjo-oversight/entityId)
+    (:required [:danjo-oversight/entityId :danjo-oversight/observationText :danjo-oversight/severityScore :danjo-oversight/sourceCitations :danjo-oversight/emittedTimestamp :danjo-oversight/isRatified])
+    (:invariant "A DiscrepancyObservation must contain sourceCitations and must not contain adjudicative language; isRatified only gates publication, not tru")
+    (:meaning "Enforces that discrepancy observations remain factual and non-adjudicating, never asserting legal conclusions."))
+
+  (class :danjo-oversight/GovActorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:danjo-oversight/DomainGovernedArtifact])
+    (:primary-key :danjo-oversight/entityId)
+    (:required [:danjo-oversight/entityId :danjo-oversight/actorCode :danjo-oversight/actorNameJa :danjo-oversight/actorLevel :danjo-oversight/profileTimestamp])
+    (:invariant "A DiscrepancyObservation with isRatified=true must have been ratified by at least 5 of 7 Council members per ADR-2605192300.")
+    (:meaning "Models the 5-of-7 Council ratification requirement for live-activation of observations."))
+
+  (class :danjo-oversight/RevenueLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:danjo-oversight/DomainGovernedArtifact])
+    (:primary-key :danjo-oversight/entityId)
+    (:required [:danjo-oversight/entityId :danjo-oversight/yenAmount :danjo-oversight/fiscalYear :danjo-oversight/ledgerCategory :danjo-oversight/recordedTimestamp])
+    (:invariant "A GovActorProfile actorCode must exist in data/jp-fiscal-orgs.edn or data/actors/ registry before profileTimestamp is set.")
+    (:meaning "Ensures government actor profiles maintain referential integrity with the fiscal organization registry."))
+
+  (class :danjo-oversight/MeshBeatRun
+    (:extends [:kotoba/Resource])
+    (:implements [:danjo-oversight/DomainGovernedArtifact])
+    (:primary-key :danjo-oversight/entityId)
+    (:required [:danjo-oversight/entityId :danjo-oversight/beatType :danjo-oversight/runTimestamp :danjo-oversight/observationCount :danjo-oversight/isHealthy])
+    (:invariant "A MeshBeatRun with isHealthy=false must have observationCount=0; partial emissions are forbidden.")
+    (:meaning "Tracks beat run health and ensures failed runs do not produce partial observations."))
+
+  (relation :danjo-oversight/corpusRecordYieldsObservation
+    (:from :danjo-oversight/GovCorpusRecord)
+    (:to :danjo-oversight/DiscrepancyObservation)
+    (:foreign-key :danjo-oversight/entityId))
+
+  (relation :danjo-oversight/actorProfileSubjectOfObservation
+    (:from :danjo-oversight/GovActorProfile)
+    (:to :danjo-oversight/DiscrepancyObservation)
+    (:foreign-key :danjo-oversight/entityId))
+
+  (relation :danjo-oversight/actorProfileContributesRevenue
+    (:from :danjo-oversight/GovActorProfile)
+    (:to :danjo-oversight/RevenueLedgerEntry)
+    (:foreign-key :danjo-oversight/entityId))
+
+  (relation :danjo-oversight/meshBeatRunProducesObservation
+    (:from :danjo-oversight/MeshBeatRun)
+    (:to :danjo-oversight/DiscrepancyObservation)
+    (:foreign-key :danjo-oversight/entityId))
+
+  (relation :danjo-oversight/meshBeatRunIngestsCorpus
+    (:from :danjo-oversight/MeshBeatRun)
+    (:to :danjo-oversight/GovCorpusRecord)
+    (:foreign-key :danjo-oversight/entityId))
+
+  (action :danjo-oversight/ingest-corpus-record
+    (:target :danjo-oversight/GovCorpusRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a new open-government corpus record from an IPFS-pinned source into the kotoba EAVT store."))
+
+  (action :danjo-oversight/emit-discrepancy-observation
+    (:target :danjo-oversight/DiscrepancyObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emit a new factual, source-cited discrepancy observation from a mesh beat run."))
+
+  (action :danjo-oversight/ratify-observation
+    (:target :danjo-oversight/DiscrepancyObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a discrepancy observation as ratified by the Council (5-of-7 gate)."))
+
+  (action :danjo-oversight/register-actor-profile
+    (:target :danjo-oversight/GovActorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register or update a government actor profile in the danjo oversight substrate."))
+
+  (action :danjo-oversight/run-mesh-beat
+    (:target :danjo-oversight/MeshBeatRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a mesh beat execution (procurement, revenue, or diet) and record the run."))
+
+)
