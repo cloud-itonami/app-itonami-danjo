@@ -1,6 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { GovActorProfile } from './GovActorProfile.js';
+import type { RevenueLedgerEntry } from './RevenueLedgerEntry.js';
 import type { DiscrepancyObservation } from './DiscrepancyObservation.js';
 import type { MeshBeatRun } from './MeshBeatRun.js';
 import type {
@@ -18,24 +20,42 @@ import type {
 
 export namespace GovCorpusRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'corpusCategory'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ingestStatus'
     | 'ingestTimestamp'
-    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceUri'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ingestingBeatRun: $SingleLinkAccessor<MeshBeatRun>;
+    readonly actorProfile: $SingleLinkAccessor<GovActorProfile>;
+    readonly beatRun: $SingleLinkAccessor<MeshBeatRun>;
+    readonly ledgerEntries: RevenueLedgerEntry.ObjectSet;
     readonly observations: DiscrepancyObservation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +95,27 @@ export namespace GovCorpusRecord {
     /**
      *   property status: active
      *
+     *   display name: 'IngestStatus'
+     */
+    readonly ingestStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IngestTimestamp'
      */
     readonly ingestTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +164,7 @@ export interface GovCorpusRecord extends $ObjectTypeDefinition {
     strictProps: GovCorpusRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovCorpusRecord';
-    description: 'A single ingested record from the open-government corpus (Diet statements, budget documents, or procurement filings) pinned via IPFS.';
+    description: 'An ingested record from the open-government corpus (Diet statements, budget documents, or procurement notices) pinned to IPFS.';
     displayName: 'Government Corpus Record';
     icon: {
       type: 'blueprint';
@@ -141,19 +173,33 @@ export interface GovCorpusRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ingestingBeatRun: $ObjectMetadata.Link<MeshBeatRun, false>;
+      actorProfile: $ObjectMetadata.Link<GovActorProfile, false>;
+      beatRun: $ObjectMetadata.Link<MeshBeatRun, false>;
+      ledgerEntries: $ObjectMetadata.Link<RevenueLedgerEntry, true>;
       observations: $ObjectMetadata.Link<DiscrepancyObservation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +239,27 @@ export interface GovCorpusRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IngestStatus'
+       */
+      ingestStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IngestTimestamp'
        */
       ingestTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

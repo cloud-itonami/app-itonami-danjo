@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DiscrepancyObservation } from './DiscrepancyObservation.js';
 import type { GovCorpusRecord } from './GovCorpusRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,20 +18,23 @@ import type {
 export namespace MeshBeatRun {
   export type PropertyKeys =
     | 'beatType'
+    | 'canonicalTargetId'
+    | 'completionTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHealthy'
-    | 'observationCount'
+    | 'headCid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'runTimestamp'
+    | 'successFlag'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly emittedObservations: DiscrepancyObservation.ObjectSet;
-    readonly ingestedRecords: GovCorpusRecord.ObjectSet;
+    readonly processedRecords: GovCorpusRecord.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +44,18 @@ export namespace MeshBeatRun {
      *   display name: 'BeatType'
      */
     readonly beatType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletionTimestamp'
+     */
+    readonly completionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +89,33 @@ export namespace MeshBeatRun {
     /**
      *   property status: active
      *
-     *   display name: 'IsHealthy'
+     *   display name: 'HeadCid'
      */
-    readonly isHealthy: $PropType['boolean'] | undefined;
+    readonly headCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observationCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RunTimestamp'
      */
     readonly runTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuccessFlag'
+     */
+    readonly successFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +158,7 @@ export interface MeshBeatRun extends $ObjectTypeDefinition {
     strictProps: MeshBeatRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeshBeatRun';
-    description: 'A single execution of a danjo mesh beat (procurement, revenue, or diet) producing observations and trace summaries.';
+    description: 'A single execution of the mesh orchestrator beat (procurement, revenue, or diet) producing head datoms and trace summaries.';
     displayName: 'Mesh Beat Run';
     icon: {
       type: 'blueprint';
@@ -141,14 +167,13 @@ export interface MeshBeatRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      emittedObservations: $ObjectMetadata.Link<DiscrepancyObservation, true>;
-      ingestedRecords: $ObjectMetadata.Link<GovCorpusRecord, true>;
+      processedRecords: $ObjectMetadata.Link<GovCorpusRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,6 +185,18 @@ export interface MeshBeatRun extends $ObjectTypeDefinition {
        *   display name: 'BeatType'
        */
       beatType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletionTimestamp'
+       */
+      completionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +230,33 @@ export interface MeshBeatRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHealthy'
+       *   display name: 'HeadCid'
        */
-      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      headCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationCount'
+       *   display name: 'OntologyVerificationState'
        */
-      observationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RunTimestamp'
        */
       runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuccessFlag'
+       */
+      successFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

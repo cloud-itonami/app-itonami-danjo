@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerActorProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activeFlag: {
+      displayName: 'ActiveFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     actorCode: {
       displayName: 'ActorCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    actorLevel: {
-      displayName: 'ActorLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    actorNameJa: {
-      displayName: 'ActorNameJa';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -34,6 +34,18 @@ export namespace registerActorProfile {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    displayNameEn: {
+      displayName: 'DisplayNameEn';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    displayNameJa: {
+      displayName: 'DisplayNameJa';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,11 +71,23 @@ export namespace registerActorProfile {
       nullable: false;
       type: 'string';
     };
-    profileTimestamp: {
-      displayName: 'ProfileTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,16 +104,20 @@ export namespace registerActorProfile {
   };
 
   /**
-   * Register or update a government actor profile in the danjo oversight substrate.
+   * Registers a new Japanese government body as an actor profile in the danjo mesh, validating the actor code against known ISIC Rev.5 9499 classifications.
    */
   export interface Params {
+    readonly activeFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly actorCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly actorLevel: ActionParam.PrimitiveType<'string'>;
-
-    readonly actorNameJa: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly displayNameEn: ActionParam.PrimitiveType<'string'>;
+
+    readonly displayNameJa: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,7 +127,11 @@ export namespace registerActorProfile {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly profileTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace registerActorProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register or update a government actor profile in the danjo oversight substrate.
+     * Registers a new Japanese government body as an actor profile in the danjo mesh, validating the actor code against known ISIC Rev.5 9499 classifications.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerActorProfile.Params,
@@ -124,28 +156,32 @@ export namespace registerActorProfile {
 }
 
 /**
- * Register or update a government actor profile in the danjo oversight substrate.
+ * Registers a new Japanese government body as an actor profile in the danjo mesh, validating the actor code against known ISIC Rev.5 9499 classifications.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeFlag]
  * @param {ActionParam.PrimitiveType<"string">} actorCode
- * @param {ActionParam.PrimitiveType<"string">} actorLevel
- * @param {ActionParam.PrimitiveType<"string">} actorNameJa
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} displayNameEn
+ * @param {ActionParam.PrimitiveType<"string">} displayNameJa
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [profileTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerActorProfile extends ActionDefinition<registerActorProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerActorProfile';
-    description: 'Register or update a government actor profile in the danjo oversight substrate.';
+    description: 'Registers a new Japanese government body as an actor profile in the danjo mesh, validating the actor code against known ISIC Rev.5 9499 classifications.';
     displayName: 'Register Actor Profile';
     modifiedEntities: {
       GovActorProfile: {

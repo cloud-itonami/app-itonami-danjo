@@ -2,107 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.danjooversight.ontology
+(ontology cloud.itonami.danjopublicaccountability.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-danjo")
-  (:iri-base "https://itonami.cloud/ns/danjo-oversight#")
+  (:iri-base "https://itonami.cloud/ns/danjo-public-accountability#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :danjo-oversight/GovCorpusRecord
+  (class :danjo-public-accountability/GovActorProfile
     (:extends [:kotoba/Resource])
-    (:implements [:danjo-oversight/DomainGovernedArtifact])
-    (:primary-key :danjo-oversight/entityId)
-    (:required [:danjo-oversight/entityId :danjo-oversight/sourceUri :danjo-oversight/corpusCategory :danjo-oversight/ingestTimestamp :danjo-oversight/isVerified])
-    (:invariant "A GovCorpusRecord must have a valid sourceUri matching an IPFS-pinned CID before ingestTimestamp is set.")
-    (:meaning "Guards the ingestion of open-government corpus records ensuring IPFS pin validity before EAVT storage."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :danjo-public-accountability/entityId)
+    (:required [:danjo-public-accountability/entityId :danjo-public-accountability/actorCode :danjo-public-accountability/displayNameJa :danjo-public-accountability/displayNameEn :danjo-public-accountability/registrationTimestamp :danjo-public-accountability/activeFlag])
+    (:invariant "Every GovActorProfile must carry a valid actorCode matching the pattern jp-[a-z]+-[a-z]+ and must be registered before any corpus record can")
+    (:meaning "governed-identity"))
 
-  (class :danjo-oversight/DiscrepancyObservation
+  (class :danjo-public-accountability/GovCorpusRecord
     (:extends [:kotoba/Resource])
-    (:implements [:danjo-oversight/DomainGovernedArtifact])
-    (:primary-key :danjo-oversight/entityId)
-    (:required [:danjo-oversight/entityId :danjo-oversight/observationText :danjo-oversight/severityScore :danjo-oversight/sourceCitations :danjo-oversight/emittedTimestamp :danjo-oversight/isRatified])
-    (:invariant "A DiscrepancyObservation must contain sourceCitations and must not contain adjudicative language; isRatified only gates publication, not tru")
-    (:meaning "Enforces that discrepancy observations remain factual and non-adjudicating, never asserting legal conclusions."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :danjo-public-accountability/entityId)
+    (:required [:danjo-public-accountability/entityId :danjo-public-accountability/sourceUri :danjo-public-accountability/corpusCategory :danjo-public-accountability/ingestTimestamp :danjo-public-accountability/contentDigest :danjo-public-accountability/ingestStatus])
+    (:invariant "A GovCorpusRecord must have a non-empty sourceUri and a contentDigest computed at ingest time; records without both cannot transition to val")
+    (:meaning "evidence-anchor"))
 
-  (class :danjo-oversight/GovActorProfile
+  (class :danjo-public-accountability/RevenueLedgerEntry
     (:extends [:kotoba/Resource])
-    (:implements [:danjo-oversight/DomainGovernedArtifact])
-    (:primary-key :danjo-oversight/entityId)
-    (:required [:danjo-oversight/entityId :danjo-oversight/actorCode :danjo-oversight/actorNameJa :danjo-oversight/actorLevel :danjo-oversight/profileTimestamp])
-    (:invariant "A DiscrepancyObservation with isRatified=true must have been ratified by at least 5 of 7 Council members per ADR-2605192300.")
-    (:meaning "Models the 5-of-7 Council ratification requirement for live-activation of observations."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :danjo-public-accountability/entityId)
+    (:required [:danjo-public-accountability/entityId :danjo-public-accountability/fiscalYear :danjo-public-accountability/yenAmount :danjo-public-accountability/ledgerTimestamp :danjo-public-accountability/coverageFlag :danjo-public-accountability/sourceRecordId])
+    (:invariant "A RevenueLedgerEntry must reference exactly one GovCorpusRecord via sourceRecordId and must have a non-negative yenAmount.")
+    (:meaning "fiscal-trace"))
 
-  (class :danjo-oversight/RevenueLedgerEntry
+  (class :danjo-public-accountability/DiscrepancyObservation
     (:extends [:kotoba/Resource])
-    (:implements [:danjo-oversight/DomainGovernedArtifact])
-    (:primary-key :danjo-oversight/entityId)
-    (:required [:danjo-oversight/entityId :danjo-oversight/yenAmount :danjo-oversight/fiscalYear :danjo-oversight/ledgerCategory :danjo-oversight/recordedTimestamp])
-    (:invariant "A GovActorProfile actorCode must exist in data/jp-fiscal-orgs.edn or data/actors/ registry before profileTimestamp is set.")
-    (:meaning "Ensures government actor profiles maintain referential integrity with the fiscal organization registry."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :danjo-public-accountability/entityId)
+    (:required [:danjo-public-accountability/entityId :danjo-public-accountability/observationDigest :danjo-public-accountability/severityLevel :danjo-public-accountability/observationTimestamp :danjo-public-accountability/ratifiedFlag :danjo-public-accountability/sourceRecordId])
+    (:invariant "A DiscrepancyObservation must have a ratifiedFlag of false until the council 5-of-7 gate is satisfied; observations are never auto-ratified.")
+    (:meaning "non-adjudicating-fact"))
 
-  (class :danjo-oversight/MeshBeatRun
+  (class :danjo-public-accountability/MeshBeatRun
     (:extends [:kotoba/Resource])
-    (:implements [:danjo-oversight/DomainGovernedArtifact])
-    (:primary-key :danjo-oversight/entityId)
-    (:required [:danjo-oversight/entityId :danjo-oversight/beatType :danjo-oversight/runTimestamp :danjo-oversight/observationCount :danjo-oversight/isHealthy])
-    (:invariant "A MeshBeatRun with isHealthy=false must have observationCount=0; partial emissions are forbidden.")
-    (:meaning "Tracks beat run health and ensures failed runs do not produce partial observations."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :danjo-public-accountability/entityId)
+    (:required [:danjo-public-accountability/entityId :danjo-public-accountability/beatType :danjo-public-accountability/runTimestamp :danjo-public-accountability/completionTimestamp :danjo-public-accountability/headCid :danjo-public-accountability/successFlag])
+    (:invariant "A MeshBeatRun must have a beatType of procurement, revenue, or diet; a run cannot complete without producing a headCid.")
+    (:meaning "orchestration-unit"))
 
-  (relation :danjo-oversight/corpusRecordYieldsObservation
-    (:from :danjo-oversight/GovCorpusRecord)
-    (:to :danjo-oversight/DiscrepancyObservation)
-    (:foreign-key :danjo-oversight/entityId))
+  (class :danjo-public-accountability/FiscalOrgRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :danjo-public-accountability/entityId)
+    (:required [:danjo-public-accountability/entityId :danjo-public-accountability/orgCode :danjo-public-accountability/jurisdictionLevel :danjo-public-accountability/taxClassification :danjo-public-accountability/registryTimestamp :danjo-public-accountability/verifiedFlag])
+    (:invariant "A FiscalOrgRegistry entry must have a jurisdictionLevel of national, prefecture, or municipality and must be linked to at least one GovActor")
+    (:meaning "jurisdiction-map"))
 
-  (relation :danjo-oversight/actorProfileSubjectOfObservation
-    (:from :danjo-oversight/GovActorProfile)
-    (:to :danjo-oversight/DiscrepancyObservation)
-    (:foreign-key :danjo-oversight/entityId))
+  (relation :danjo-public-accountability/actorCorpusRecord
+    (:from :danjo-public-accountability/GovActorProfile)
+    (:to :danjo-public-accountability/GovCorpusRecord)
+    (:foreign-key :danjo-public-accountability/entityId))
 
-  (relation :danjo-oversight/actorProfileContributesRevenue
-    (:from :danjo-oversight/GovActorProfile)
-    (:to :danjo-oversight/RevenueLedgerEntry)
-    (:foreign-key :danjo-oversight/entityId))
+  (relation :danjo-public-accountability/corpusRevenueEntry
+    (:from :danjo-public-accountability/GovCorpusRecord)
+    (:to :danjo-public-accountability/RevenueLedgerEntry)
+    (:foreign-key :danjo-public-accountability/entityId))
 
-  (relation :danjo-oversight/meshBeatRunProducesObservation
-    (:from :danjo-oversight/MeshBeatRun)
-    (:to :danjo-oversight/DiscrepancyObservation)
-    (:foreign-key :danjo-oversight/entityId))
+  (relation :danjo-public-accountability/corpusDiscrepancy
+    (:from :danjo-public-accountability/GovCorpusRecord)
+    (:to :danjo-public-accountability/DiscrepancyObservation)
+    (:foreign-key :danjo-public-accountability/entityId))
 
-  (relation :danjo-oversight/meshBeatRunIngestsCorpus
-    (:from :danjo-oversight/MeshBeatRun)
-    (:to :danjo-oversight/GovCorpusRecord)
-    (:foreign-key :danjo-oversight/entityId))
+  (relation :danjo-public-accountability/beatRunCorpusRecord
+    (:from :danjo-public-accountability/MeshBeatRun)
+    (:to :danjo-public-accountability/GovCorpusRecord)
+    (:foreign-key :danjo-public-accountability/entityId))
 
-  (action :danjo-oversight/ingest-corpus-record
-    (:target :danjo-oversight/GovCorpusRecord)
+  (relation :danjo-public-accountability/registryActorProfile
+    (:from :danjo-public-accountability/FiscalOrgRegistry)
+    (:to :danjo-public-accountability/GovActorProfile)
+    (:foreign-key :danjo-public-accountability/entityId))
+
+  (cross-relation :danjo-public-accountability/danjoPublicAccountabilityToRepositoryAnchor
+    (:from :danjo-public-accountability/GovActorProfile)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :danjo-public-accountability/repositoryAnchorId))
+
+  (cross-relation :danjo-public-accountability/danjoPublicAccountabilityToCanonicalParent
+    (:from :danjo-public-accountability/GovActorProfile)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :danjo-public-accountability/canonicalTargetId))
+
+  (action :danjo-public-accountability/register-actor-profile
+    (:target :danjo-public-accountability/GovActorProfile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Ingest a new open-government corpus record from an IPFS-pinned source into the kotoba EAVT store."))
+    (:meaning "Registers a new Japanese government body as an actor profile in the danjo mesh, validating the actor code against known ISIC Rev.5 9499 classifications."))
 
-  (action :danjo-oversight/emit-discrepancy-observation
-    (:target :danjo-oversight/DiscrepancyObservation)
+  (action :danjo-public-accountability/ingest-corpus-record
+    (:target :danjo-public-accountability/GovCorpusRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Emit a new factual, source-cited discrepancy observation from a mesh beat run."))
+    (:meaning "Ingests an IPFS-pinned open-government corpus record into the danjo substrate, computing the content digest and setting initial ingest status."))
 
-  (action :danjo-oversight/ratify-observation
-    (:target :danjo-oversight/DiscrepancyObservation)
+  (action :danjo-public-accountability/emit-discrepancy-observation
+    (:target :danjo-public-accountability/DiscrepancyObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a discrepancy observation as ratified by the Council (5-of-7 gate)."))
+    (:meaning "Emits a factual, source-cited discrepancy observation from a mesh beat analysis, binding the observation digest to the source evidence."))
 
-  (action :danjo-oversight/register-actor-profile
-    (:target :danjo-oversight/GovActorProfile)
+  (action :danjo-public-accountability/ratify-observation
+    (:target :danjo-public-accountability/DiscrepancyObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register or update a government actor profile in the danjo oversight substrate."))
+    (:meaning "Ratifies a discrepancy observation through the council 5-of-7 gate, requiring the DANJO_R1_COUNCIL_RATIFY_TX_HASH environment variable to be set."))
 
-  (action :danjo-oversight/run-mesh-beat
-    (:target :danjo-oversight/MeshBeatRun)
+  (action :danjo-public-accountability/run-mesh-beat
+    (:target :danjo-public-accountability/MeshBeatRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger a mesh beat execution (procurement, revenue, or diet) and record the run."))
+    (:meaning "Initiates a mesh beat run (procurement, revenue, or diet) that processes corpus records and publishes head datoms to the kotoba mesh."))
+
+  (action :danjo-public-accountability/verify-fiscal-registry
+    (:target :danjo-public-accountability/FiscalOrgRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cross-verifies a fiscal organization registry entry against the jp-fiscal-orgs and jp-local-taxes seed datasets."))
 
 )

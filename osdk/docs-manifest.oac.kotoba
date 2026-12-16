@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-danjo
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.danjopublicaccountability.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-danjo")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 16561)
+    (:md/sha256 "4ee684ab021006548e773629c59301cc6e870ab2b6d131644cb60e5dc3cb115e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 21219)
+    (:md/sha256 "4daaa2adbd6d6ada211a0d316ed50343c3562df0cb276bc8e2c03f2e480ab92e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10770)
+    (:md/sha256 "2511e16b92ab80c1546550f5f695c9f00cc33d85ba44f8a347b503582cd96994"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "REVENUE-LEDGER.md")
+    (:md/role :doc)
+    (:md/bytes 14298)
+    (:md/sha256 "70fc15a39414864faabeadf19532ecf7ae5f99fda9de064d1ce94ffc9814d3ee"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "data/REVENUE-COVERAGE.md")
+    (:md/role :doc)
+    (:md/bytes 3259)
+    (:md/sha256 "73a5d31a0dbeb79152485eac1a3cd2e1cd73fe7d2250bd846f90d4cff1d8b277"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/adr/0001-tests-after-the-cljk-rename-and-the-cid-pin.md")
+    (:md/role :adr)
+    (:md/bytes 6319)
+    (:md/sha256 "eab17ae8c8a0a3ef29180f252053c729562f52042be9fb98ef1ac9d942ce965f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 13580)
+    (:md/sha256 "e67283ca7b11c1928e9c0d8f1672e804d8317fce6463a6c8ce87950851f53f87"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "methods/README.md")
+    (:md/role :readme)
+    (:md/bytes 3965)
+    (:md/sha256 "fc33dc0b48bb8c39119ad087a7972889259ccd5bfcb773b1cd441950d5126f85"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 7306)
+    (:md/sha256 "8ebcc295d78c77b0a831a5d1a442db06f3615d3c0ae1ae0a792b85d8e2503983"))
+
+)
