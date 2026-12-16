@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovActorProfile } from './GovActorProfile.js';
+import type { GovCorpusRecord } from './GovCorpusRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,39 @@ import type {
 
 export namespace RevenueLedgerEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'coverageFlag'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fiscalYear'
     | 'governanceStatus'
-    | 'ledgerCategory'
-    | 'recordedTimestamp'
+    | 'ledgerTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceRecordId'
     | 'updatedAt'
     | 'validationDigest'
     | 'yenAmount';
 
   export interface Links {
-    readonly contributingActor: $SingleLinkAccessor<GovActorProfile>;
+    readonly sourceRecord: $SingleLinkAccessor<GovCorpusRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageFlag'
+     */
+    readonly coverageFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +89,27 @@ export namespace RevenueLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerCategory'
+     *   display name: 'LedgerTimestamp'
      */
-    readonly ledgerCategory: $PropType['string'] | undefined;
+    readonly ledgerTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRecordId'
+     */
+    readonly sourceRecordId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,7 +127,7 @@ export namespace RevenueLedgerEntry {
      *
      *   display name: 'YenAmount'
      */
-    readonly yenAmount: $PropType['integer'] | undefined;
+    readonly yenAmount: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface RevenueLedgerEntry extends $ObjectTypeDefinition {
     strictProps: RevenueLedgerEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RevenueLedgerEntry';
-    description: 'A single entry in the revenue transparency ledger tracking fiscal flows across government actors.';
+    description: 'A single fiscal entry in the revenue ledger tracking per-yen accountability traces across government bodies.';
     displayName: 'Revenue Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface RevenueLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributingActor: $ObjectMetadata.Link<GovActorProfile, false>;
+      sourceRecord: $ObjectMetadata.Link<GovCorpusRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageFlag'
+       */
+      coverageFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +230,27 @@ export interface RevenueLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerCategory'
+       *   display name: 'LedgerTimestamp'
        */
-      ledgerCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ledgerTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRecordId'
+       */
+      sourceRecordId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,7 +268,7 @@ export interface RevenueLedgerEntry extends $ObjectTypeDefinition {
        *
        *   display name: 'YenAmount'
        */
-      yenAmount: $PropertyDef<'integer', 'nullable', 'single'>;
+      yenAmount: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.RevenueLedgerEntry';
     status: 'ACTIVE';

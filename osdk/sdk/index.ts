@@ -4,6 +4,7 @@ export {
   ratifyObservation,
   registerActorProfile,
   runMeshBeat,
+  verifyFiscalRegistry,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -12,9 +13,12 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   DiscrepancyObservation,
+  FiscalOrgRegistry,
+  RepositoryAnchor,
   GovActorProfile,
   GovCorpusRecord,
   MeshBeatRun,
+  SekaiShushuDomain,
   RevenueLedgerEntry,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

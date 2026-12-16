@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestCorpusRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     corpusCategory: {
       displayName: 'CorpusCategory';
       multiplicity: false;
@@ -47,17 +59,29 @@ export namespace ingestCorpusRecord {
       nullable: false;
       type: 'string';
     };
+    ingestStatus: {
+      displayName: 'IngestStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     ingestTimestamp: {
       displayName: 'IngestTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sourceUri: {
       displayName: 'SourceUri';
@@ -80,9 +104,13 @@ export namespace ingestCorpusRecord {
   };
 
   /**
-   * Ingest a new open-government corpus record from an IPFS-pinned source into the kotoba EAVT store.
+   * Ingests an IPFS-pinned open-government corpus record into the danjo substrate, computing the content digest and setting initial ingest status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly corpusCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,9 +123,13 @@ export namespace ingestCorpusRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ingestStatus?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly ingestTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceUri: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace ingestCorpusRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest a new open-government corpus record from an IPFS-pinned source into the kotoba EAVT store.
+     * Ingests an IPFS-pinned open-government corpus record into the danjo substrate, computing the content digest and setting initial ingest status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestCorpusRecord.Params,
@@ -124,20 +156,24 @@ export namespace ingestCorpusRecord {
 }
 
 /**
- * Ingest a new open-government corpus record from an IPFS-pinned source into the kotoba EAVT store.
+ * Ingests an IPFS-pinned open-government corpus record into the danjo substrate, computing the content digest and setting initial ingest status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contentDigest]
  * @param {ActionParam.PrimitiveType<"string">} corpusCategory
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ingestStatus]
  * @param {ActionParam.PrimitiveType<"timestamp">} ingestTimestamp
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceUri
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace ingestCorpusRecord {
 export interface ingestCorpusRecord extends ActionDefinition<ingestCorpusRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestCorpusRecord';
-    description: 'Ingest a new open-government corpus record from an IPFS-pinned source into the kotoba EAVT store.';
+    description: 'Ingests an IPFS-pinned open-government corpus record into the danjo substrate, computing the content digest and setting initial ingest status.';
     displayName: 'Ingest Corpus Record';
     modifiedEntities: {
       GovCorpusRecord: {

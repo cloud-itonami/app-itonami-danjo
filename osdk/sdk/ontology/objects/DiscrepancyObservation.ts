@@ -2,8 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GovCorpusRecord } from './GovCorpusRecord.js';
-import type { GovActorProfile } from './GovActorProfile.js';
-import type { MeshBeatRun } from './MeshBeatRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +17,33 @@ import type {
 
 export namespace DiscrepancyObservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'emittedTimestamp'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRatified'
-    | 'observationText'
-    | 'severityScore'
-    | 'sourceCitations'
+    | 'observationDigest'
+    | 'observationTimestamp'
+    | 'ontologyVerificationState'
+    | 'ratifiedFlag'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
+    | 'sourceRecordId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producingBeatRun: $SingleLinkAccessor<MeshBeatRun>;
     readonly sourceRecord: $SingleLinkAccessor<GovCorpusRecord>;
-    readonly subjectActor: $SingleLinkAccessor<GovActorProfile>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +56,6 @@ export namespace DiscrepancyObservation {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EmittedTimestamp'
-     */
-    readonly emittedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +77,45 @@ export namespace DiscrepancyObservation {
     /**
      *   property status: active
      *
-     *   display name: 'IsRatified'
+     *   display name: 'ObservationDigest'
      */
-    readonly isRatified: $PropType['boolean'] | undefined;
+    readonly observationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationText'
+     *   display name: 'ObservationTimestamp'
      */
-    readonly observationText: $PropType['string'] | undefined;
+    readonly observationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceCitations'
+     *   display name: 'RatifiedFlag'
      */
-    readonly sourceCitations: $PropType['string'] | undefined;
+    readonly ratifiedFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRecordId'
+     */
+    readonly sourceRecordId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +158,7 @@ export interface DiscrepancyObservation extends $ObjectTypeDefinition {
     strictProps: DiscrepancyObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DiscrepancyObservation';
-    description: 'A factual, source-cited observation of discrepancy between corpus records, emitted by danjo beats. Non-adjudicating.';
+    description: 'A factual, source-cited observation of a discrepancy found during mesh beats — non-adjudicating, emitted for human review.';
     displayName: 'Discrepancy Observation';
     icon: {
       type: 'blueprint';
@@ -150,20 +167,24 @@ export interface DiscrepancyObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producingBeatRun: $ObjectMetadata.Link<MeshBeatRun, false>;
       sourceRecord: $ObjectMetadata.Link<GovCorpusRecord, false>;
-      subjectActor: $ObjectMetadata.Link<GovActorProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +197,6 @@ export interface DiscrepancyObservation extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EmittedTimestamp'
-       */
-      emittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +218,45 @@ export interface DiscrepancyObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRatified'
+       *   display name: 'ObservationDigest'
        */
-      isRatified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      observationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationText'
+       *   display name: 'ObservationTimestamp'
        */
-      observationText: $PropertyDef<'string', 'nullable', 'single'>;
+      observationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'OntologyVerificationState'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceCitations'
+       *   display name: 'RatifiedFlag'
        */
-      sourceCitations: $PropertyDef<'string', 'nullable', 'single'>;
+      ratifiedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRecordId'
+       */
+      sourceRecordId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

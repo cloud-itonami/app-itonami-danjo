@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DiscrepancyObservation } from './DiscrepancyObservation.js';
-import type { RevenueLedgerEntry } from './RevenueLedgerEntry.js';
+import type { GovCorpusRecord } from './GovCorpusRecord.js';
+import type { FiscalOrgRegistry } from './FiscalOrgRegistry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +20,36 @@ import type {
 
 export namespace GovActorProfile {
   export type PropertyKeys =
+    | 'activeFlag'
     | 'actorCode'
-    | 'actorLevel'
-    | 'actorNameJa'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'displayNameEn'
+    | 'displayNameJa'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'profileTimestamp'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ledgerEntries: RevenueLedgerEntry.ObjectSet;
-    readonly observations: DiscrepancyObservation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly corpusRecords: GovCorpusRecord.ObjectSet;
+    readonly registryEntry: $SingleLinkAccessor<FiscalOrgRegistry>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveFlag'
+     */
+    readonly activeFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +59,27 @@ export namespace GovActorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'ActorLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorNameJa'
-     */
-    readonly actorNameJa: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayNameEn'
+     */
+    readonly displayNameEn: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayNameJa'
+     */
+    readonly displayNameJa: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +107,21 @@ export namespace GovActorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'ProfileTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly profileTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +164,7 @@ export interface GovActorProfile extends $ObjectTypeDefinition {
     strictProps: GovActorProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovActorProfile';
-    description: 'A profile of a Japanese government actor (ministry, agency, municipality) tracked in the danjo oversight substrate.';
+    description: 'A registered profile for a Japanese government body (prefecture, ministry, municipality) used as the source-of-truth actor in the accountability mesh.';
     displayName: 'Government Actor Profile';
     icon: {
       type: 'blueprint';
@@ -141,19 +173,27 @@ export interface GovActorProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ledgerEntries: $ObjectMetadata.Link<RevenueLedgerEntry, true>;
-      observations: $ObjectMetadata.Link<DiscrepancyObservation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      corpusRecords: $ObjectMetadata.Link<GovCorpusRecord, true>;
+      registryEntry: $ObjectMetadata.Link<FiscalOrgRegistry, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveFlag'
+       */
+      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,21 +203,27 @@ export interface GovActorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      actorLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorNameJa'
-       */
-      actorNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayNameEn'
+       */
+      displayNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayNameJa'
+       */
+      displayNameJa: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +251,21 @@ export interface GovActorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProfileTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      profileTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

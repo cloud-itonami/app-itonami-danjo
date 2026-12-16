@@ -17,6 +17,18 @@ export namespace runMeshBeat {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completionTimestamp: {
+      displayName: 'CompletionTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,23 +59,35 @@ export namespace runMeshBeat {
       nullable: false;
       type: 'string';
     };
-    isHealthy: {
-      displayName: 'IsHealthy';
+    headCid: {
+      displayName: 'HeadCid';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    observationCount: {
-      displayName: 'ObservationCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     runTimestamp: {
       displayName: 'RunTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    successFlag: {
+      displayName: 'SuccessFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,14 @@ export namespace runMeshBeat {
   };
 
   /**
-   * Trigger a mesh beat execution (procurement, revenue, or diet) and record the run.
+   * Initiates a mesh beat run (procurement, revenue, or diet) that processes corpus records and publishes head datoms to the kotoba mesh.
    */
   export interface Params {
     readonly beatType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +123,15 @@ export namespace runMeshBeat {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly headCid?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly observationCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly runTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly successFlag?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace runMeshBeat {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a mesh beat execution (procurement, revenue, or diet) and record the run.
+     * Initiates a mesh beat run (procurement, revenue, or diet) that processes corpus records and publishes head datoms to the kotoba mesh.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runMeshBeat.Params,
@@ -124,28 +156,32 @@ export namespace runMeshBeat {
 }
 
 /**
- * Trigger a mesh beat execution (procurement, revenue, or diet) and record the run.
+ * Initiates a mesh beat run (procurement, revenue, or diet) that processes corpus records and publishes head datoms to the kotoba mesh.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} beatType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} completionTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
- * @param {ActionParam.PrimitiveType<"integer">} observationCount
+ * @param {ActionParam.PrimitiveType<"string">} [headCid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} runTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [successFlag]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runMeshBeat extends ActionDefinition<runMeshBeat.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runMeshBeat';
-    description: 'Trigger a mesh beat execution (procurement, revenue, or diet) and record the run.';
+    description: 'Initiates a mesh beat run (procurement, revenue, or diet) that processes corpus records and publishes head datoms to the kotoba mesh.';
     displayName: 'Run Mesh Beat';
     modifiedEntities: {
       MeshBeatRun: {

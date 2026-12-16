@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ratifyObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace ratifyObservation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    emittedTimestamp: {
-      displayName: 'EmittedTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,28 +47,46 @@ export namespace ratifyObservation {
       nullable: false;
       type: 'string';
     };
-    isRatified: {
-      displayName: 'IsRatified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    observationText: {
-      displayName: 'ObservationText';
+    observationDigest: {
+      displayName: 'ObservationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    severityScore: {
-      displayName: 'SeverityScore';
+    observationTimestamp: {
+      displayName: 'ObservationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
-    sourceCitations: {
-      displayName: 'SourceCitations';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ratifiedFlag: {
+      displayName: 'RatifiedFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severityLevel: {
+      displayName: 'SeverityLevel';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    sourceRecordId: {
+      displayName: 'SourceRecordId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +104,14 @@ export namespace ratifyObservation {
   };
 
   /**
-   * Mark a discrepancy observation as ratified by the Council (5-of-7 gate).
+   * Ratifies a discrepancy observation through the council 5-of-7 gate, requiring the DANJO_R1_COUNCIL_RATIFY_TX_HASH environment variable to be set.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly emittedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +119,19 @@ export namespace ratifyObservation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRatified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly observationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly observationText: ActionParam.PrimitiveType<'string'>;
+    readonly observationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly severityScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceCitations: ActionParam.PrimitiveType<'string'>;
+    readonly ratifiedFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourceRecordId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace ratifyObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a discrepancy observation as ratified by the Council (5-of-7 gate).
+     * Ratifies a discrepancy observation through the council 5-of-7 gate, requiring the DANJO_R1_COUNCIL_RATIFY_TX_HASH environment variable to be set.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ratifyObservation.Params,
@@ -132,29 +156,32 @@ export namespace ratifyObservation {
 }
 
 /**
- * Mark a discrepancy observation as ratified by the Council (5-of-7 gate).
+ * Ratifies a discrepancy observation through the council 5-of-7 gate, requiring the DANJO_R1_COUNCIL_RATIFY_TX_HASH environment variable to be set.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [emittedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRatified]
- * @param {ActionParam.PrimitiveType<"string">} observationText
- * @param {ActionParam.PrimitiveType<"double">} severityScore
- * @param {ActionParam.PrimitiveType<"string">} sourceCitations
+ * @param {ActionParam.PrimitiveType<"string">} observationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} observationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [ratifiedFlag]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} severityLevel
+ * @param {ActionParam.PrimitiveType<"string">} [sourceRecordId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ratifyObservation extends ActionDefinition<ratifyObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ratifyObservation';
-    description: 'Mark a discrepancy observation as ratified by the Council (5-of-7 gate).';
+    description: 'Ratifies a discrepancy observation through the council 5-of-7 gate, requiring the DANJO_R1_COUNCIL_RATIFY_TX_HASH environment variable to be set.';
     displayName: 'Ratify Observation';
     modifiedEntities: {
       DiscrepancyObservation: {
